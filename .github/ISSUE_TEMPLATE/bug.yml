@@ -1,0 +1,40 @@
+name: Reproducible bug
+description: Report an observable problem in the image loader or portfolio.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Decoded image loader package
+        - Package example
+        - Portfolio website
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser/version, operating system, and package version or commit.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide steps or a small example. Remove credentials and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include errors and relevant motion/data-saving preferences, if any.
+    validations:
+      required: true

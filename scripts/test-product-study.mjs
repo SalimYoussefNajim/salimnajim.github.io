@@ -9,6 +9,9 @@ const require = createRequire(path.join(repo, 'package.json'));
 const ts = require('typescript');
 const source = fs.readFileSync(path.join(repo, 'src/scripts/product-study.ts'), 'utf8');
 const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
+const loaderCompiled = ts.transpileModule(fs.readFileSync(path.join(repo, 'packages/decoded-image-loader/src/index.js'), 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText;
 
 function deferred() {
   let resolve, reject;
@@ -16,10 +19,12 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function fixture({ reduced = false, observers = true, initialValid = true, frameTop = 170.45, frameHeight = 396.5, viewportHeight = 900, headerHeight = 72 } = {}) {
+function fixture({ reduced = false, observers = true, initialValid = true, frameTop = 170.45, frameHeight = 396.5, viewportHeight = 900, headerHeight = 72, manualTimers = false } = {}) {
   const requested = [];
   const raf = new Map();
   const observerList = [];
+  const timers = new Map();
+  let nextTimer = 1;
   let nextFrame = 1;
   class Element extends EventTarget {
     constructor(tag = 'div') {
@@ -92,6 +97,16 @@ function fixture({ reduced = false, observers = true, initialValid = true, frame
   const context = { exports, document, window, Image: MockImage, AbortController, Event, setTimeout, clearTimeout,
     requestAnimationFrame: (callback) => { const id = nextFrame++; raf.set(id, callback); return id; },
     cancelAnimationFrame: (id) => raf.delete(id), IntersectionObserver: observers ? Observer : undefined };
+  if (manualTimers) {
+    context.setTimeout = (callback) => { const id = nextTimer++; timers.set(id, callback); return id; };
+    context.clearTimeout = (id) => timers.delete(id);
+  }
+  const loaderExports = {};
+  vm.runInNewContext(loaderCompiled, { ...context, exports: loaderExports });
+  context.require = (specifier) => {
+    assert.equal(specifier, '../../packages/decoded-image-loader/src/index.js');
+    return loaderExports;
+  };
   vm.runInNewContext(compiled, context);
   let dispose = exports.mountProductStudy(host);
   async function settle() {
@@ -102,6 +117,7 @@ function fixture({ reduced = false, observers = true, initialValid = true, frame
   const find = (slug) => requested.findLast((image) => image.src?.includes(`-${slug}-`));
   async function resolve(slug) { const image = find(slug); assert.ok(image, `${slug} was requested`); image.load(); image.decodingReady.resolve(); await settle(); }
   return { host, frame, buttons, status, requested, observerList, media, window, find, settle, resolve, raf,
+    expireTimers: () => { const callbacks = [...timers.values()]; timers.clear(); callbacks.forEach((callback) => callback()); },
     visible: () => observerList.forEach((observer) => observer.trigger()),
     scroll: () => window.dispatchEvent(new Event('scroll')),
     scrollTo: (position) => { window.scrollY = position; window.dispatchEvent(new Event('scroll')); },
@@ -232,6 +248,17 @@ for (const scenario of [
   f.buttons[0].click(); await f.resolve('assembled');
   check(f.host.dataset.productActive === '0' && f.frame.querySelector('.is-active').querySelector('img').naturalWidth > 0, 'Assembled button can retry an initially failed image');
   check(f.status.dataset.error === 'false', 'Successful retry clears the initial error');
+  f.dispose();
+}
+
+{
+  const f = fixture({ manualTimers: true }); f.visible(); f.buttons[1].click();
+  f.find('exploded').load(); // Decode deliberately never settles.
+  f.expireTimers(); await f.settle();
+  check(f.host.dataset.productActive === '0' && f.status.dataset.error === 'true', 'A stalled decode times out without removing the visible image');
+  check(!f.buttons[1].getAttribute('aria-busy'), 'Timeout clears the selected button busy state');
+  f.buttons[1].click(); await f.resolve('exploded');
+  check(f.host.dataset.productActive === '1' && f.status.dataset.error === 'false', 'Timed-out view can be retried without reloading the page');
   f.dispose();
 }
 
