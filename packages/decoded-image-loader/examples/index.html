@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A working example of decoded image loading, request races, caching, and recoverable errors.">
+  <title>Decoded image loader — working example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Small browser tools / 01</p>
+    <h1>A new view.<br>A dependable handover.</h1>
+    <p class="intro">Switch frames quickly. A replacement appears only after it loads and decodes. If it fails, the last good image stays visible.</p>
+    <figure>
+      <div id="frame"><img src="./poster.svg" width="800" height="480" alt="A circle diagram with its marker at the top, labelled Frame 1."></div>
+      <figcaption id="caption">Frame 1 of 5</figcaption>
+    </figure>
+    <div class="controls" role="group" aria-label="Image sequence controls">
+      <button id="previous" type="button" disabled>Previous</button>
+      <label for="view">Frame <input id="view" type="range" min="0" max="4" step="1" value="0" aria-valuetext="Frame 1 of 5" disabled></label>
+      <button id="next" type="button" disabled>Next</button>
+    </div>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true">Use the controls to select a view.</p>
+    <div class="failure-demo"><button id="fail" type="button" disabled>Try an unavailable image</button><p>Exercises the error path without removing the current image.</p></div>
+    <noscript><p>The poster remains available. JavaScript enables the frame controls.</p></noscript>
+    <details><summary>Loader state</summary><output id="stats" aria-label="Loader state">No image requests started.</output><p>Two concurrent loads, three cached images, no automatic animation, and no background preloading in this example.</p></details>
+    <footer><a href="../README.md">API and integration guide</a><span>Original example · MIT license</span></footer>
+  </main>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

@@ -19,7 +19,7 @@ export default [
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
   {
-    files: ['src/**/*.{ts,js,astro}'],
+    files: ['src/**/*.{ts,js,astro}', 'packages/decoded-image-loader/src/**/*.{js,ts}', 'packages/decoded-image-loader/examples/*.js'],
     languageOptions: { globals: browserGlobals },
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', {

@@ -18,8 +18,8 @@
       "sha256": "6f5e070cf4cd596276c757236e7fe3f0d07e8485dfc64c4d536196670b4bbb12"
     },
     {
-      "path": "_astro/ProductStudy.astro_astro_type_script_index_0_lang.DMDVvSLL.js",
-      "sha256": "bc512077d05c4e78d5f7162cf60fd0724d321896b9ece484f945e0384c6c54df"
+      "path": "_astro/ProductStudy.astro_astro_type_script_index_0_lang.C5p1JfzT.js",
+      "sha256": "cebf387d428927814d4a1c3734d19bc02e7632599e3fb61664004e265baf4bd7"
     },
     {
       "path": ".nojekyll",
@@ -27,15 +27,15 @@
     },
     {
       "path": "404.html",
-      "sha256": "9cbdba0aa9e7c246bc24cc93ac7a24807974bdd6318e6cb6eb5d17ff483f2a5b"
+      "sha256": "cdd3c45cb107603dd4b68803018b04d0230aad2d8abc80d3d29d41b3e9b15af1"
     },
     {
       "path": "about/index.html",
-      "sha256": "591492f9f9fc3c48fd3c67a09945450275e9ab94f7dff00434ed1ee9919a0a1c"
+      "sha256": "9fb05e9feede251187b9b4b7c502a0e9798edd4d0d60153f1b34e1838e2380c6"
     },
     {
       "path": "achievements/index.html",
-      "sha256": "90dbd403334eec0fa625165bd4f17467214961561e824a31fd55462e48d4a34a"
+      "sha256": "66d9872180f68eec4ce6a2eff130390b2cadbeada8580cfb699c9f1fb340c4fc"
     },
     {
       "path": "ads.txt",
@@ -43,11 +43,11 @@
     },
     {
       "path": "aerospace/index.html",
-      "sha256": "9ebb74250d7136846bc32e2f2533f1158968abf89bddd43cbbb9acaa86b6d4bc"
+      "sha256": "ff11c47c7441d71d11e9f3f7fca5ba3d58c067c4f030e46a4d544127f6c17065"
     },
     {
       "path": "books/index.html",
-      "sha256": "82469c7445ad8bddb9af0c640f77aada111e1a85c80e833bd51137bd3af7e447"
+      "sha256": "6a84700ec8746ecab8bb39f646da97cf8026f5317a6c6c19f1fe7d0595c66ff7"
     },
     {
       "path": "CNAME",
@@ -55,7 +55,7 @@
     },
     {
       "path": "contact/index.html",
-      "sha256": "b71acf2ba74acd511e1a6c6e0ff6bce64eb1f0672e30bc5fa106328669217e34"
+      "sha256": "54ca512dd8e05a8167d5993c40400ea6b23bac900d7a06ee4c0630d4fe47eeed"
     },
     {
       "path": "dashboard.html",
@@ -467,7 +467,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "2ad222303786ebb7f57877a96f2c2fc2a2f4f9ca89a82a6b7a4d65de473be046"
+      "sha256": "a8d26896af72ea339f30438595c63fe0a62c815fc0634f36d6b285753c8bef7e"
     },
     {
       "path": "licenses/three-LICENSE.txt",
@@ -479,11 +479,11 @@
     },
     {
       "path": "projects/index.html",
-      "sha256": "84bd8acf16c0780daa6347be983eef9cbabce11b443cc2766c706b96904eca21"
+      "sha256": "e9eecb42da83f845b7d805b8ca5544b80896592ee8f130eed6b9b698a4e2aa9c"
     },
     {
       "path": "projects/lumos/index.html",
-      "sha256": "76a50f150b34b80a2989b939e4c45e24ff367df7f335aa6a441e26eddfb35821"
+      "sha256": "cd1a61b7a128bb99a62c2c3497dbf4afe39c437ed04580a08cb782337337195e"
     },
     {
       "path": "robots.txt",
@@ -503,7 +503,7 @@
     },
     {
       "path": "ventures/index.html",
-      "sha256": "65d81eb6e3c92e77482247a029a05a48f770de4818705f1c73eb52a5d9e7dae5"
+      "sha256": "1026ab2ae2bb2fb37c0b2b8a066f095d83e65bcf77142201ddc283eccedbfdb7"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 The site is an Astro static build with TypeScript and responsive prerendered propulsion images. Astro produces deployable HTML, CSS, JavaScript, fonts, and images in `dist/`. GitHub Pages does not execute Astro source or a Node server. The hosting settings were confirmed in GitHub: publish from `main`, `/ (root)`, custom domain `salimyoussefnajim.com`, HTTPS enforced. Keep those settings for this release and recheck them before publishing.
 
-V4 development happens on `experience-v4`. The included `quality.yml` workflow runs on pull requests, pushes to `experience-v4`, `experience-v3` and `redesign-v2`, and manual dispatch. It installs the lockfile, type-checks, lints, builds, and verifies `dist/`. It has read-only repository permissions and **does not deploy**.
+The included `quality.yml` workflow runs on pull requests, pushes to `main`, `editorial-v5`, `experience-v4`, `experience-v3`, `redesign-v2`, and `improve/**` branches, and manual dispatch. It installs the lockfile, type-checks, lints, verifies the reusable image loader and viewer behavior, builds, and verifies `dist/`. It has read-only repository permissions and **does not deploy**.
 
 ## Local build
 

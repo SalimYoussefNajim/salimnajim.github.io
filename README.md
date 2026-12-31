@@ -2,6 +2,19 @@
 
 A static personal portfolio for engineering, books and ideas. V5 combines an original scroll-driven kinetic sculpture, a verified eleven-title book library, and an editorial visual identity. Built with Astro, TypeScript and CSS; no application server or WebGL is required.
 
+## Reusable browser software
+
+The repository also contains **[Decoded image loader](packages/decoded-image-loader/README.md)**, an independently usable, MIT-licensed browser module used by the propulsion viewer. It supports decoded-image handovers, bounded concurrent loading, priority requests, a small LRU cache, timeouts, retry, and disposal. It has no runtime dependencies and includes TypeScript declarations, behavioral tests, and an original SVG example.
+
+Start with the [package guide](packages/decoded-image-loader/README.md), run `npm run demo:loader`, or read [how to contribute](CONTRIBUTING.md). This is an initial source release, not a published npm package. No external adoption or download figures are claimed. The MIT license applies only to the package directory; see [RIGHTS.md](RIGHTS.md) for the portfolio and media boundaries.
+
+```sh
+node --test packages/decoded-image-loader/test/*.test.mjs
+npm run demo:loader
+```
+
+These two commands need only Node.js 24. The full website and TypeScript checks require `npm ci`.
+
 See [V5 notes](docs/V5-NOTES.md) for architecture and current validation. Earlier QA records describe earlier releases.
 
 ## Architecture
@@ -35,6 +48,7 @@ npm run dev
 ```sh
 npm run typecheck
 npm run lint
+npm run check:loader
 npm run check:viewer
 npm run build
 npm run check:site

@@ -12,7 +12,7 @@ const dryRun = process.argv.includes('--dry-run');
 const argumentsAllowed = process.argv.slice(2).every(argument => argument === '--dry-run');
 const protectedDirectories = new Set([
   '.git', '.github', '.agents', '.codex', '.astro', 'src', 'scripts', 'docs',
-  'node_modules', 'public', 'dist', 'assets', 'css', 'js', 'work', 'tests'
+  'node_modules', 'public', 'dist', 'assets', 'css', 'js', 'work', 'tests', 'packages'
 ]);
 const bootstrapFiles = new Set(['index.html', 'projects.html', 'salim.html', 'dashboard.html', 'CNAME', 'ads.txt']);
 const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -25,7 +25,7 @@ function validateRelative(relative) {
   if (segments.some(segment => !segment || segment === '.' || segment === '..' || /[. ]$/.test(segment) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(segment))) reject(`Unsafe release path segment: ${relative}`);
   const first = segments[0].toLowerCase();
   if (protectedDirectories.has(first) || (first.startsWith('.') && relative !== '.nojekyll')) reject(`Protected repository path: ${relative}`);
-  if (/^(package(?:-lock)?\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|astro\.config\..+|eslint\.config\..+|tsconfig(?:\..+)?\.json|readme(?:\..+)?|license(?:\..+)?|agents\.md)$/i.test(first)) reject(`Protected configuration/document: ${relative}`);
+  if (/^(package(?:-lock)?\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|astro\.config\..+|eslint\.config\..+|tsconfig(?:\..+)?\.json|readme(?:\..+)?|license(?:\..+)?|agents\.md|contributing\.md|security\.md|rights\.md)$/i.test(first)) reject(`Protected configuration/document: ${relative}`);
   return relative;
 }
 

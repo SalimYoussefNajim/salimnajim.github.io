@@ -1,3 +1,5 @@
+import { createImageLoader } from '../../packages/decoded-image-loader/src/index.js';
+
 const views = [
   { slug: 'assembled', name: 'Assembled', alt: 'Studio rendering of an assembled propulsion concept, with a silver fan and layered engine housing.' },
   { slug: 'exploded', name: 'Exploded', alt: 'The same propulsion concept separated along its axis, revealing the fan, compressor stages and rear assembly.' },
@@ -17,7 +19,7 @@ export function mountProductStudy(host: HTMLElement): () => void {
   const aborter = new AbortController();
   const { signal } = aborter;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const images = new Map<number, Promise<HTMLImageElement>>();
+  const loader = createImageLoader({ maxConcurrent: 2, cacheSize: 3, timeoutMs: 15000 });
   const removalTimers = new Set<ReturnType<typeof setTimeout>>();
   let activeView = Number(host.dataset.productActive) || 0;
   let requestedView = activeView;
@@ -48,31 +50,13 @@ export function mountProductStudy(host: HTMLElement): () => void {
     const image = currentLayer?.querySelector<HTMLImageElement>('img');
     return Boolean(image?.complete && image.naturalWidth > 0);
   }
-  function loadImage(index: number): Promise<HTMLImageElement> {
-    const cached = images.get(index);
-    if (cached) return cached;
+  function loadImage(index: number, priority = false): Promise<HTMLImageElement> {
     const view = views[index];
-    const image = new Image();
-    image.width = 1280;
-    image.height = 853;
-    image.alt = view.alt;
-    image.decoding = 'async';
-    image.sizes = sizes;
-    const loaded = new Promise<HTMLImageElement>((resolve, reject) => {
-      image.addEventListener('load', () => {
-        const decoded = typeof image.decode === 'function' ? image.decode() : Promise.resolve();
-        void decoded.then(() => {
-          if (image.naturalWidth > 0) resolve(image);
-          else reject(new Error('Image has no decoded pixels.'));
-        }, reject);
-      }, { once: true });
-      image.addEventListener('error', () => reject(new Error('Image request failed.')), { once: true });
-      image.srcset = `/images/propulsion-${view.slug}-640.webp 640w, /images/propulsion-${view.slug}-1280.webp 1280w`;
-      image.src = `/images/propulsion-${view.slug}-1280.webp`;
-    });
-    images.set(index, loaded);
-    void loaded.catch(() => { if (images.get(index) === loaded) images.delete(index); });
-    return loaded;
+    return loader.load({
+      src: `/images/propulsion-${view.slug}-1280.webp`,
+      srcset: `/images/propulsion-${view.slug}-640.webp 640w, /images/propulsion-${view.slug}-1280.webp 1280w`,
+      sizes, width: 1280, height: 853, alt: view.alt,
+    }, { priority });
   }
   function preload(): void {
     if (disposed || preloaded || !near || !firstImageReady) return;
@@ -103,7 +87,7 @@ export function mountProductStudy(host: HTMLElement): () => void {
     setBusy(index);
     if (userInitiated) announce(`Loading ${views[index].name.toLowerCase()} view.`);
     try {
-      const image = await loadImage(index);
+      const image = await loadImage(index, userInitiated);
       if (disposed || generation !== request) return;
       const layer = document.createElement('picture');
       layer.className = 'product-study__image';
@@ -225,6 +209,7 @@ export function mountProductStudy(host: HTMLElement): () => void {
     disposed = true;
     request++;
     aborter.abort();
+    loader.dispose();
     observer?.disconnect();
     cancelAnimationFrame(scrollFrame);
     clearPending();
